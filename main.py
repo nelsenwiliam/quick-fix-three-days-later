@@ -14,17 +14,20 @@ LINE = (
 )
 
 
+def write_line(path: str) -> None:
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+
+
 def main() -> None:
+    # Gate: UTF-8 text of 1 to 280 characters, one line, not blank.
     assert 1 <= len(LINE) <= 280
-    assert "\n" not in LINE
+    assert "\n" not in LINE and LINE.strip()
     try:
         os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
+        write_line("/output/entry.txt")
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
+        write_line("entry.txt")
 
 
 if __name__ == "__main__":
